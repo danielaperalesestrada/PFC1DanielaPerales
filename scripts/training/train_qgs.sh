@@ -6,8 +6,8 @@ ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
 SCAN_ID="${SCAN_ID:-24}"
 
-if [[ ! "$SCAN_ID" =~ ^[0-9]{2}$ ]]; then
-    echo "ERROR: SCAN_ID debe tener dos dígitos, por ejemplo 24 o 37." >&2
+if [[ ! "$SCAN_ID" =~ ^[0-9]{2,3}$ ]]; then
+    echo "ERROR: SCAN_ID debe tener 2 o 3 dígitos, por ejemplo 24, 37 o 105." >&2
     exit 1
 fi
 

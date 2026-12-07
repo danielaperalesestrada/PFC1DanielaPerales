@@ -30,3 +30,4 @@ __pycache__/
 wandb/
 /results/photometric/*/qgs/
 /results/photometric/*/vcr_gaus/
+backups/

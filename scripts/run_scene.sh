@@ -4,8 +4,8 @@
 #   DRY_RUN=1 bash scripts/run_scene.sh 65     # solo muestra qué haría
 set -euo pipefail
 
-ID="${1:?Uso: bash scripts/run_scene.sh <id de dos dígitos, p. ej. 65>}"
-[[ "$ID" =~ ^[0-9]{2}$ ]] || { echo "ERROR: el id debe tener dos dígitos." >&2; exit 1; }
+ID="${1:?Uso: bash scripts/run_scene.sh <id de dos o tres dígitos, p. ej. 65 o 105>}"
+[[ "$ID" =~ ^[0-9]{2,3}$ ]] || { echo "ERROR: el id debe tener 2 o 3 dígitos." >&2; exit 1; }
 (( 10#$ID >= 10 )) || { echo "ERROR: ids menores de 10 no están soportados (los evaluadores usan scanN sin cero)." >&2; exit 1; }
 
 SCAN="scan${ID}"
@@ -41,14 +41,22 @@ nonempty() { [[ -d "$1" && -n "$(ls -A "$1")" ]]; }
 
 say "Comprobaciones previas ($SCAN)"
 for f in "$DATA/cameras.npz" "$DATA/sparse" "$DATA/mask" \
-         "$GT/Points/stl/stl0${ID}_total.ply" "$GT/ObsMask/ObsMask${ID}_10.mat" "$GT/ObsMask/Plane${ID}.mat"; do
+         "$GT/Points/stl/stl$(printf '%03d' "$ID")_total.ply" "$GT/ObsMask/ObsMask${ID}_10.mat" "$GT/ObsMask/Plane${ID}.mat"; do
     [[ -e "$f" ]] || { echo "ERROR: falta $f" >&2; exit 1; }
 done
-n_img=$(find "$DATA/images" -name '*.png' | wc -l)
-[[ "$n_img" -eq 49 ]] || { echo "ERROR: $DATA/images tiene $n_img imágenes (se esperaban 49)." >&2; exit 1; }
+n_img=$(find "$DATA/images" -name '*.png' ! -name '._*' | wc -l)
+n_mask=$(find "$DATA/mask" -name '*.png' ! -name '._*' | wc -l)
+n_cam=$("$ENVS_DIR/vcr/bin/python" - "$DATA/cameras.npz" <<'PY'
+import sys
+import numpy as np
+keys = np.load(sys.argv[1]).files
+print(sum(1 for k in keys if k.startswith("world_mat_") and not k.startswith("world_mat_inv_")))
+PY
+)
+[[ "$n_img" -ge 1 && "$n_img" -eq "$n_mask" && "$n_img" -eq "$n_cam" ]] || { echo "ERROR: $SCAN tiene $n_img imágenes, $n_mask máscaras y $n_cam cámaras; deben coincidir." >&2; exit 1; }
 avail=$(df -BG --output=avail . | tail -1 | tr -dc 0-9)
 [[ "$avail" -ge 20 ]] || { echo "ERROR: solo hay ${avail} GB libres (mínimo 20)." >&2; exit 1; }
-echo "OK: 49 imágenes, GT completo, ${avail} GB libres."
+echo "OK: ${n_img} vistas (imágenes, máscaras y cámaras), GT completo, ${avail} GB libres."
 
 say "Configs"
 if [[ ! -f "$QGS_CFG" ]]; then
@@ -65,7 +73,7 @@ if [[ "$DRY" != 1 ]]; then
 fi
 
 say "1/8 Normales con GeoWizard"
-if [[ $(find "$DATA/normal_npz_indoor" -name '*.npz' 2>/dev/null | wc -l) -eq 49 ]]; then
+if [[ $(find "$DATA/normal_npz_indoor" -name '*.npz' ! -name '._*' 2>/dev/null | wc -l) -eq "$n_img" ]]; then
     echo "Ya generadas; se omite."
 else
     act "$ENVS_DIR/geowizard"
