@@ -29,6 +29,9 @@ Además, se documentan las correcciones aplicadas a la implementación de VCR-Ga
 - **VCR-GauS** prioriza el fotorrealismo y obtiene mejores métricas de renderizado (**PSNR** y **SSIM**).
 - Esto se atribuye a que preserva microtexturas, como poros y rugosidad, aunque puede generar superficies geométricamente más ruidosas.
 
+![Comparación de error RGB y calidad visual](results/figures/photometric_complete_comparison.png)
+*Figura: Comparación de la calidad visual y mapas de error RGB en la escena 65. La fila superior muestra los renders (Ground Truth, QGS y VCR-GauS) sobre fondo negro. La fila inferior muestra el error absoluto RGB píxel a píxel. VCR-GauS (Mean Error: 3.12) supera a QGS (Mean Error: 3.44) al preservar mejor las microtexturas y el sombreado del hueso, lo que explica su superioridad en las métricas PSNR y SSIM.*
+
 ### 2.3. Eficiencia y uso de memoria
 
 - Ambos métodos requieren un tiempo de optimización similar, de aproximadamente **3 a 4 horas**.
