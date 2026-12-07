@@ -1,0 +1,13 @@
+{
+    "input_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/outputs/vcr_gaus/dtu/scan97/final_shpy/ours.ply",
+    "output_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/results/dtu/scan97/comparison/vcr_gaus/culled_mesh_common.ply",
+    "camera_count": 64,
+    "mask_dilation_radius": 24,
+    "vertices_original": 91085,
+    "vertices_conservados": 83819,
+    "faces_originales": 175531,
+    "faces_conservadas": 160963,
+    "largest_component_selection": false,
+    "automatic_mesh_processing": false,
+    "hole_repair": false
+}

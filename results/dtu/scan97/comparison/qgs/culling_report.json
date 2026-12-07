@@ -1,0 +1,13 @@
+{
+    "input_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/outputs/qgs_scan97/train/ours_30000/fuse_post.ply",
+    "output_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/results/dtu/scan97/comparison/qgs/culled_mesh_common.ply",
+    "camera_count": 64,
+    "mask_dilation_radius": 24,
+    "vertices_original": 84538,
+    "vertices_conservados": 78068,
+    "faces_originales": 165572,
+    "faces_conservadas": 152374,
+    "largest_component_selection": false,
+    "automatic_mesh_processing": false,
+    "hole_repair": false
+}

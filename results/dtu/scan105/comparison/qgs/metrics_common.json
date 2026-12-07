@@ -1,0 +1,40 @@
+{
+  "method": "qgs",
+  "scan_id": 105,
+  "metrics": {
+    "mean_d2s": 0.5291286601269698,
+    "mean_s2d": 0.6925450454773672,
+    "overall": 0.6108368528021685
+  },
+  "parameters": {
+    "downsample_density": 0.2,
+    "patch_size": 60.0,
+    "max_dist": 20.0,
+    "random_seed": 42,
+    "sampling_workers": 4
+  },
+  "point_counts": {
+    "mesh_vertices": 107717,
+    "mesh_faces": 210771,
+    "surface_sample_points": 2142939,
+    "points_before_downsampling": 2250656,
+    "points_after_downsampling": 1607691,
+    "points_inside_bounding_box": 1607691,
+    "points_inside_observation_mask": 1271589,
+    "stl_points": 4577222,
+    "stl_points_above_plane": 2430040,
+    "d2s_distances_below_max_dist": 1271589,
+    "s2d_distances_below_max_dist": 2340860
+  },
+  "protocol": {
+    "mesh_input": "results/dtu/scan105/comparison/qgs/culled_mesh_common.ply",
+    "ground_truth_directory": "datasets/dtu_gt/dtu-sample/SampleSet/MVS_Data",
+    "culling": "common camera-mask culling; all components retained; no hole repair",
+    "sampling": "same triangle sampling formula as original QGS/VCR-GauS evaluators",
+    "downsampling": "radius_neighbors with fixed-seed shuffled point order",
+    "d2s": "observable reconstruction points to complete STL",
+    "s2d": "STL points above Plane105 to reconstruction points inside BB",
+    "distance_filter": "only distances strictly below max_dist are averaged"
+  },
+  "created_utc": "2026-11-26T04:15:29.190705+00:00"
+}

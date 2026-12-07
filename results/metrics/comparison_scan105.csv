@@ -1,0 +1,3 @@
+method,scan_id,accuracy_mm,completeness_mm,overall_mm,downsample_density,patch_size,max_dist_mm,random_seed,sampling_workers,mesh_vertices,mesh_faces,points_inside_observation_mask,stl_points_above_plane
+qgs,105,0.52912866,0.69254505,0.61083685,0.2,60.0,20.0,42,4,107717,210771,1271589,2430040
+vcr_gaus,105,0.71718267,1.03486106,0.87602187,0.2,60.0,20.0,42,4,112936,219050,1298318,2430040
