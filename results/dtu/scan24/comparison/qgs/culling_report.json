@@ -1,12 +1,12 @@
 {
-    "input_mesh": "./outputs/qgs_scan24/train/ours_30000/fuse_post.ply",
-    "output_mesh": "./results/dtu/scan24/comparison/qgs/culled_mesh_common.ply",
+    "input_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/outputs/qgs_scan24/train/ours_30000/fuse_post.ply",
+    "output_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/results/dtu/scan24/comparison/qgs/culled_mesh_common.ply",
     "camera_count": 49,
     "mask_dilation_radius": 24,
-    "vertices_original": 192542,
-    "vertices_conservados": 192138,
-    "faces_originales": 376551,
-    "faces_conservadas": 375866,
+    "vertices_original": 192314,
+    "vertices_conservados": 191660,
+    "faces_originales": 375759,
+    "faces_conservadas": 374523,
     "largest_component_selection": false,
     "automatic_mesh_processing": false,
     "hole_repair": false

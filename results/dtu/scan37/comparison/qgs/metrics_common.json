@@ -2,9 +2,9 @@
   "method": "qgs",
   "scan_id": 37,
   "metrics": {
-    "mean_d2s": 0.7180977604324446,
-    "mean_s2d": 0.5624389097228482,
-    "overall": 0.6402683350776464
+    "mean_d2s": 0.7269770766266492,
+    "mean_s2d": 0.5706934602524547,
+    "overall": 0.648835268439552
   },
   "parameters": {
     "downsample_density": 0.2,
@@ -14,16 +14,16 @@
     "sampling_workers": 4
   },
   "point_counts": {
-    "mesh_vertices": 195715,
-    "mesh_faces": 380228,
-    "surface_sample_points": 3087750,
-    "points_before_downsampling": 3283465,
-    "points_after_downsampling": 2411964,
-    "points_inside_bounding_box": 2411964,
-    "points_inside_observation_mask": 2064760,
+    "mesh_vertices": 195720,
+    "mesh_faces": 380279,
+    "surface_sample_points": 3086898,
+    "points_before_downsampling": 3282618,
+    "points_after_downsampling": 2411103,
+    "points_inside_bounding_box": 2411103,
+    "points_inside_observation_mask": 2063063,
     "stl_points": 5166240,
     "stl_points_above_plane": 2328672,
-    "d2s_distances_below_max_dist": 2063903,
+    "d2s_distances_below_max_dist": 2061790,
     "s2d_distances_below_max_dist": 2324433
   },
   "protocol": {
@@ -36,5 +36,5 @@
     "s2d": "STL points above Plane37 to reconstruction points inside BB",
     "distance_filter": "only distances strictly below max_dist are averaged"
   },
-  "created_utc": "2026-11-11T16:30:23.827096+00:00"
+  "created_utc": "2026-12-07T12:36:16.629688+00:00"
 }

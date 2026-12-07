@@ -1,12 +1,12 @@
 {
-    "input_mesh": "./outputs/vcr_gaus/dtu/scan24/final_shpy/ours.ply",
-    "output_mesh": "./results/dtu/scan24/comparison/vcr_gaus/culled_mesh_common.ply",
+    "input_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/outputs/vcr_gaus/dtu/scan24/final_shpy/ours.ply",
+    "output_mesh": "/media/daniela/Archivos/PFC1DanielaPerales/results/dtu/scan24/comparison/vcr_gaus/culled_mesh_common.ply",
     "camera_count": 49,
     "mask_dilation_radius": 24,
-    "vertices_original": 188748,
-    "vertices_conservados": 188748,
-    "faces_originales": 369573,
-    "faces_conservadas": 369573,
+    "vertices_original": 188106,
+    "vertices_conservados": 188106,
+    "faces_originales": 368846,
+    "faces_conservadas": 368846,
     "largest_component_selection": false,
     "automatic_mesh_processing": false,
     "hole_repair": false

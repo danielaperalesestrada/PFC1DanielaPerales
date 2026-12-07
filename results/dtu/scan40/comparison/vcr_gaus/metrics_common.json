@@ -2,9 +2,9 @@
   "method": "vcr_gaus",
   "scan_id": 40,
   "metrics": {
-    "mean_d2s": 0.3440001476377533,
-    "mean_s2d": 0.3870308852735778,
-    "overall": 0.36551551645566555
+    "mean_d2s": 0.36221725541909683,
+    "mean_s2d": 0.3961325066167882,
+    "overall": 0.3791748810179425
   },
   "parameters": {
     "downsample_density": 0.2,
@@ -14,17 +14,17 @@
     "sampling_workers": 4
   },
   "point_counts": {
-    "mesh_vertices": 170596,
-    "mesh_faces": 332655,
-    "surface_sample_points": 4122536,
-    "points_before_downsampling": 4293132,
-    "points_after_downsampling": 3043742,
-    "points_inside_bounding_box": 3043742,
-    "points_inside_observation_mask": 2446421,
+    "mesh_vertices": 168288,
+    "mesh_faces": 328973,
+    "surface_sample_points": 4077559,
+    "points_before_downsampling": 4245847,
+    "points_after_downsampling": 3010354,
+    "points_inside_bounding_box": 3010354,
+    "points_inside_observation_mask": 2445353,
     "stl_points": 4371809,
     "stl_points_above_plane": 3013224,
-    "d2s_distances_below_max_dist": 2446421,
-    "s2d_distances_below_max_dist": 3002915
+    "d2s_distances_below_max_dist": 2445353,
+    "s2d_distances_below_max_dist": 3002903
   },
   "protocol": {
     "mesh_input": "results/dtu/scan40/comparison/vcr_gaus/culled_mesh_common.ply",
@@ -36,5 +36,5 @@
     "s2d": "STL points above Plane40 to reconstruction points inside BB",
     "distance_filter": "only distances strictly below max_dist are averaged"
   },
-  "created_utc": "2026-11-12T08:07:23.282945+00:00"
+  "created_utc": "2026-12-07T19:43:01.442891+00:00"
 }
