@@ -43,6 +43,9 @@ El análisis realizado indicó que el conjunto de datos DTU representa el fondo 
 
 Se implementó una variante denominada `clamped`, que limita los valores de color al rango válido y soluciona el artefacto visual sin alterar la geometría de la malla.
 
+![Comparación del artefacto cian en VCR-GauS](results/figures/vcr_cian_comparison.png)
+*Figura: Comparación de la malla extraída. A la izquierda, la implementación original de VCR-GauS muestra el artefacto cian por desbordamiento de color. A la derecha, la variante `clamped` corrige el color manteniendo la misma geometría.*
+
 ---
 
 ## 3. Requisitos
