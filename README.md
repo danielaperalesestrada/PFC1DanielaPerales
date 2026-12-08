@@ -24,6 +24,9 @@ Además, se documentan las correcciones aplicadas a la implementación de VCR-Ga
 - **QGS** demuestra una superioridad geométrica consistente: obtiene un menor error de Chamfer (*Overall*) en las diez escenas evaluadas, con una reducción media aproximada del **26 %** respecto a VCR-GauS.
 - QGS obtiene mejores resultados en **Completeness** en las diez escenas y en **Accuracy** en nueve de las diez escenas.
 
+![Comparación geométrica y mapas de distancia](results/figures/geometric_comparison_scan65.png)
+*Figura: Mapas de calor del error geométrico en la escena 65. La fila central muestra el Accuracy (D2S: distancia de la reconstrucción al Ground Truth) y la fila inferior el Completeness (S2D: distancia del Ground Truth a la reconstrucción). QGS (centro) presenta errores notablemente menores y más uniformes (tonos oscuros) en comparación con VCR-GauS (derecha), especialmente en las zonas de alta curvatura y oclusión del cráneo.*
+
 ### 2.2. Calidad visual
 
 - **VCR-GauS** prioriza el fotorrealismo y obtiene mejores métricas de renderizado (**PSNR** y **SSIM**).
